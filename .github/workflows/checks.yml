@@ -1,0 +1,29 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm i -g npm@11.17.0
+      - run: npm ci
+      - run: npm run build-all
+      - name: Build Vite playground and verify generated CSS
+        run: |
+          npm ci --prefix playgrounds/vite
+          npm run build --prefix playgrounds/vite
+          grep -RqF --include='*.css' '.bg-black' playgrounds/vite/dist
+      - run: npm pack --workspaces --dry-run --ignore-scripts

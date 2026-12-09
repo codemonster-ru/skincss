@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "projectName": "SkinCSS",
+  "profile": "ui",
+  "documents": ["README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/engineering.md"]
+}
