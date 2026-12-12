@@ -26,4 +26,4 @@ jobs:
           npm ci --prefix playgrounds/vite
           npm run build --prefix playgrounds/vite
           grep -RqF --include='*.css' '.bg-black' playgrounds/vite/dist
-      - run: npm pack --workspaces --dry-run --ignore-scripts
+      - run: npm run test:dist

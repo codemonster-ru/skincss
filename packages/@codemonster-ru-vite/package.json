@@ -21,7 +21,7 @@
                 "default": "./dist/index.js"
             },
             "require": {
-                "types": "./dist/index.d.ts",
+                "types": "./dist/index.d.cts",
                 "default": "./dist/index.cjs"
             }
         }
@@ -31,7 +31,7 @@
     ],
     "scripts": {
         "link-package": "npm link ../@codemonster-ru-skincss",
-        "build": "tsup"
+        "build": "tsup && node scripts/fix-commonjs-declaration.mjs"
     },
     "peerDependencies": {
         "@codemonster-ru/skincss": "^1.0.0"
